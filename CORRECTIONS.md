@@ -64,6 +64,13 @@ If something on OAK is wrong about you or your work, write to us. We'll fix it.
 
 ## Correction log
 
+### 2026-11-30 — CrossCurve section of the Q1–Q2 2026 cross-chain cohort
+
+| File | Was | Now |
+|---|---|---|
+| `2026-q1-q2-crosschain-bridge-otc-cohort` | the attacker "forged cross-chain message payloads"; the flaw was a missing check of the source chain, relayer or oracle; also mapped to OAK-T9.004; source: a DeFiLlama label | a public `expressExecute` function on `ReceiverAxelar` skipped gateway validation, so anyone could call it with a spoofed message (Defimon Alerts, BlockSec, Halborn as relayed); OAK-T10.002 only; details in the new single-incident file |
+| `techniques/T16.004` (tombstone) | Stargate phishing dated 2023-12-05, attacker "staked" STG | 2023-12-04; the attacker bought 50,000 STG (crypto.news) |
+
 ### 2026-11-28 — OAK-T12.003 deprecated; the NFT royalty and wash-trading neighbours, the Zelenskyy market and MGM checked
 
 The last files the passes had flagged without checking, and the one Technique left with no attack-shaped example.

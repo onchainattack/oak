@@ -14,7 +14,7 @@
 | When | Event | OAK ref |
 |---|---|---|
 | 2026-01-17 | Meteora DAMM V2: fake OTC deal on Solana; attacker presents a fraudulent OTC transaction to the DAMM V2 infrastructure; protocol processes it as legitimate; ~$1.5M extracted | **T14.001** (fake OTC deal), **T9.004** (missing counterparty verification) |
-| 2026-02-01 | CrossCurve: spoofed cross-chain messages enable unauthorised transfers; attacker forges cross-chain message payloads; protocol's message-verification logic accepts the forged payloads; ~$3M extracted | **T10.002** (cross-chain message spoofing), **T9.004** (missing message-origin verification) |
+| 2026-02-01 | CrossCurve: `expressExecute` on its `ReceiverAxelar` contract could be called by anyone with a spoofed message, skipping gateway validation, and `PortalV2` then unlocked tokens; about \$3M (see [`2026-02-crosscurve-receiveraxelar-expressexecute-spoofed-message-portalv2-unlock.md`](2026-02-crosscurve-receiveraxelar-expressexecute-spoofed-message-portalv2-unlock.md)) | **T10.002** |
 | 2026-04-25 | Purrlend: fake bridge address deployed on MegaETH and Hyperliquid L1; users deposit to the counterfeit bridge; ~$1.5M lost | **T9.004** (fake bridge address — missing address-verification UX), **T10.002** (bridge-address spoofing) |
 | 2026-05-12 | TAC Protocol: TON ⇄ Ethereum bridge exploited on the TON side; ~$2.8M of native TON Jettons (USDT, BLUM, tsTON) drained — roughly the protocol's entire TVL; attacker later accepted a 10% bounty and returned ~90%, and TAC reclassified the event a white-hat incident | **T10.002** (bridge message/verification gap on the TON side), **T6** (negotiated white-hat resolution / bounty recovery) |
 | 2026-05-13 | Transit Finance: deprecated smart contract exploited on Tron; ~$1.88M extracted from a contract that was still deployed and holding value but had been abandoned by the development team | **T9.004** (deprecated-contract access-control gap — no active maintenance, no decommissioning) |
@@ -22,7 +22,7 @@
 
 ## CrossCurve — Cross-Chain Message Spoofing
 
-On February 1, 2026, CrossCurve was exploited for ~$3M via spoofed cross-chain messages. The attacker forged cross-chain message payloads that the protocol's message-verification logic accepted as authentic. The root cause was a **missing or bypassable message-origin verification check**: the protocol trusted the message content without verifying that the message originated from the authorised source chain, relayer, or oracle.
+CrossCurve has its own file: [`2026-02-crosscurve-receiveraxelar-expressexecute-spoofed-message-portalv2-unlock.md`](2026-02-crosscurve-receiveraxelar-expressexecute-spoofed-message-portalv2-unlock.md). In short, per Defimon Alerts, BlockSec and Halborn as relayed there: the `expressExecute` function on the `ReceiverAxelar` contract was public and skipped gateway validation, so anyone could call it with a spoofed message and have `PortalV2` unlock tokens. About \$3M per Defimon Alerts (BlockSec: about \$2.76M). The sources date the drain to 2026-01-31 or 2026-02-01. Corrected 2026-11-30: this section earlier described forged payloads and a missing source-chain, relayer or oracle check, which the sources do not say.
 
 Cross-chain message spoofing (T10.002) is a distinct exploit class from single-chain access-control failures: the attacker does not exploit a missing modifier on a contract function but rather **forges the cross-chain message that authorises the function call**. The receiving chain's contract correctly executes the authorised function — but the authorisation itself (the cross-chain message) is counterfeit.
 
@@ -72,7 +72,7 @@ Alephium therefore pairs instructively with the two standalone May-2026 bridge c
 
 ## Public references
 
-- CrossCurve: DeFiLlama classification as "Spoofed Cross-Chain Messages"
+- CrossCurve: see the references in [`2026-02-crosscurve-receiveraxelar-expressexecute-spoofed-message-portalv2-unlock.md`](2026-02-crosscurve-receiveraxelar-expressexecute-spoofed-message-portalv2-unlock.md)
 - Purrlend: DeFiLlama classification as "Fake Bridge Address" on MegaETH, Hyperliquid L1
 - Transit Finance: DeFiLlama classification as "Deprecated Smart Contract Exploit" on Tron
 - Meteora DAMM V2: DeFiLlama classification as "Fake OTC Deal" on Solana
