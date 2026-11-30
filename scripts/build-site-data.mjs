@@ -408,7 +408,7 @@ const dataSources = (await readMarkdownCollection("data-sources", (file) => file
 const coverageText = await readFile(rel("COVERAGE.md"), "utf8");
 const coverageRows = coverageText
   .split("\n")
-  .filter((line) => line.startsWith("| OAK-T") && line.includes(" | "))
+  .filter((line) => /^\| OAK-T\d+\.\d/.test(line) && line.includes(" | "))
   .map((line) => line.split("|").map((cell) => cell.trim()).filter(Boolean))
   .filter((cells) => cells.length >= 4)
   .map(([technique, status, implementation, notes]) => ({

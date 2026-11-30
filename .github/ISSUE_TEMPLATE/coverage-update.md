@@ -37,7 +37,7 @@ single-implementation and will expand with each accepted PR.
 
 ## Affects COVERAGE.md?
 
-- [ ] Yes — `COVERAGE.md` will be updated in the corresponding PR.
+- [ ] Yes — `coverage/manifest.yml` will be updated in the corresponding PR, and `COVERAGE.md` regenerated from it.
 - [ ] No — this is a new sub-row; no aggregate change.
 
 ## Conflict-of-interest disclosure

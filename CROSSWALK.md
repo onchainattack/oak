@@ -119,5 +119,5 @@ Crosswalk corrections (mapping rationale, missed overlaps, OWASP-category rename
 
 - OWASP Smart Contract Top 10 (2025/2026): `[owaspscstop10]` — <https://scs.owasp.org/sctop10/>
 - Orthogonality framing and prior-art positioning: [`PRIOR-ART.md`](./PRIOR-ART.md)
-- OAK Technique inventory (T1–T12, 51 Techniques): [`COVERAGE.md`](./COVERAGE.md)
+- OAK Technique inventory, with the tools recorded for each Technique (generated on every build): [`COVERAGE.md`](./COVERAGE.md)
 - OAK gaps and planned additions (T13 Account Abstraction, etc.): [`TAXONOMY-GAPS.md`](./TAXONOMY-GAPS.md), [`ROADMAP.md`](./ROADMAP.md)

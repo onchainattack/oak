@@ -34,7 +34,7 @@ Closes #
 - [ ] If a new Technique is referenced canonically, the Technique's `## Real-world examples` section lists the new example.
 - [ ] All citations in the changed pages point to public, verifiable sources.
 - [ ] No links to live attacker infrastructure (forensic write-ups and post-mortems only).
-- [ ] If this changes coverage status (full / partial / gap), `COVERAGE.md` is updated accordingly.
+- [ ] If this changes coverage status (full / partial / gap), `coverage/manifest.yml` is updated and `COVERAGE.md` regenerated with `npm run site:data` (it is a generated file; do not edit it by hand).
 - [ ] Commits are signed-off (`git commit -s`) per the DCO.
 
 ## Coverage impact (if applicable)
