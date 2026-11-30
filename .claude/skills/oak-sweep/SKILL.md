@@ -21,7 +21,7 @@ For each candidate, run `python3 tools/check_known.py "<project>"` and also grep
 
 ## 3. Read the primary sources
 
-For X links, fetch `https://api.fxtwitter.com/<user>/status/<id>`. The text is in `.tweet.text`, and long posts are in `.tweet.article`. Prefer the operator's statement, then forensic firms, then news. The `oak-source-reader` agent can do this in parallel and return structured claims.
+For X links, fetch `https://api.fxtwitter.com/<user>/status/<id>`. To see what an account has posted lately (a project's own statement, a promised post-mortem, a reposted announcement whose old link is dead), fetch `https://syndication.twitter.com/srv/timeline-profile/screen-name/<user>` and read the posts from the `__NEXT_DATA__` JSON; it allows 30 requests per window, and for some accounts returns older popular posts, so an empty result is not proof of silence. The text is in `.tweet.text`, and long posts are in `.tweet.article`. Prefer the operator's statement, then forensic firms, then news. The `oak-source-reader` agent can do this in parallel and return structured claims.
 
 Sort each candidate into one of two groups:
 

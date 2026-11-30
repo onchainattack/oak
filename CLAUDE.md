@@ -33,7 +33,7 @@ Every entry must be usable by a defender **in minutes, not after a day of resear
 | Read a source and extract claims | agent `oak-source-reader` |
 | Find out why a check fails | skill `oak-validate` |
 
-Fan-out work goes to Sonnet or Haiku agents. Judgment, review and the commit stay in the main session. Read X posts via `https://api.fxtwitter.com/<user>/status/<id>`.
+Fan-out work goes to Sonnet or Haiku agents. Judgment, review and the commit stay in the main session. Read X posts via `https://api.fxtwitter.com/<user>/status/<id>`. Read an account's recent posts via `https://syndication.twitter.com/srv/timeline-profile/screen-name/<user>` (30 requests per window).
 
 ## Reference files
 
