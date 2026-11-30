@@ -15,6 +15,8 @@ Range: $ARGUMENTS. If no range is given, start from the date of the last sweep e
 2. **RektRadar daily briefs** (`https://www.rektradar.xyz/`): the month index, then each brief in range. They catch small exploits and early-month items that SlowMist's first page no longer shows.
 3. **Gaps.** Look for big-ticket items in the news, and for vendor alerts from Defimon, Blockaid, PeckShield, ExVul and Phalcon, if they are not already covered above.
 
+4. **Thefts from users, which the trackers above do not list.** SlowMist Hacked and RektRadar are lists of hacked projects. A theft from many individual wallets with no project behind it (leaked keys, a malicious tool or package, a drainer campaign) is reported by the victims and by researchers on X, often not in English. Read the recent posts of these accounts through the timeline endpoint in step 3 and keep anything in range: `zachxbt`, `evilcos`, `SlowMist_Team`, `0xAA_Science`, `realScamSniffer`, `tayvano_`, `WuBlockchain`, `lookonchain`. Then search once in Chinese and once in English for the period ("钱包被盗 私钥泄漏", "wallets drained private key leak"). On 2026-11-30 this step did not exist and the sweep missed a ~\$500K cluster of drained wallets reported on 2026-11-26 and 11-29; the maintainer had to paste it.
+
 ## 2. Remove what OAK already has
 
 For each candidate, run `python3 tools/check_known.py "<project>"` and also grep `examples/` for the project name. A STRONG_MATCH often fires on name tokens alone, so open the matched file and compare the year and mechanism before you skip it.
