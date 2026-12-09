@@ -206,7 +206,7 @@ Mitigations, Software, Threat Actors, Data Sources and Worked Examples are catal
 | Software (`OAK-SNN`) | 41 |
 | Threat Actors (`OAK-Gnn`) | 20 |
 | Data Sources (`OAK-DS-NN`) | 12 |
-| Worked Examples | 690 |
+| Worked Examples | 705 |
 
 ## Adding or correcting an entry
 
