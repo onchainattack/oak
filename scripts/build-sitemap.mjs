@@ -1,7 +1,7 @@
 import { readFile, readdir, writeFile, mkdir } from "node:fs/promises";
 import path from "node:path";
 import { TOP_LEVEL_DOCUMENTS } from "./site-documents.mjs";
-import { gitDates, monthHubPath, monthHubs, yearHubPath } from "./seo.mjs";
+import { gitDates, monthHubPath, monthHubs, THIN_MONTH_HUB, yearHubPath } from "./seo.mjs";
 
 const root = process.cwd();
 const baseUrl = "https://onchainattack.org";
@@ -14,7 +14,17 @@ const today = new Date().toISOString().slice(0, 10);
 // every deploy, so it learns to ignore lastmod and recrawls nothing in priority.
 // Index pages (matrix, incidents, …) aggregate everything and keep the build date.
 const lastCommit = gitDates(root).last;
-const lastmodFor = (sourceFile) => (sourceFile && lastCommit.get(sourceFile)) || today;
+//
+// RENDERED_PAGE_CHANGED is the last date on which every page's rendered output
+// changed materially without its source file changing: on 2026-10-31 hidden
+// views stopped shipping on every page, navigation became real links and the
+// 13 MB body bundle was split (see ROADMAP Log). Search Console's verdicts on
+// ~940 pages date from crawls before that, and a lastmod older than the change
+// gave Google no reason to look again. Move this date only for a site-wide
+// change to what the rendered page contains, never for a routine deploy.
+const RENDERED_PAGE_CHANGED = "2026-10-31";
+const atLeastRenderChange = (date) => (date > RENDERED_PAGE_CHANGED ? date : RENDERED_PAGE_CHANGED);
+const lastmodFor = (sourceFile) => atLeastRenderChange((sourceFile && lastCommit.get(sourceFile)) || today);
 
 const urls = [];
 const canonicalLoc = (loc) => (loc === `${baseUrl}/` || loc.endsWith("/") ? loc : `${loc}/`);
@@ -92,11 +102,14 @@ for (const ex of oak.examples ?? []) {
 // Month and year hubs (static pages built by build-route-pages.mjs); lastmod is
 // the newest change among the incidents they list.
 const hubs = monthHubs(oak.examples);
-const newest = (files) => files.map((f) => lastCommit.get(`examples/${f}`) ?? today).sort().at(-1) ?? today;
+const newest = (files) => atLeastRenderChange(files.map((f) => lastCommit.get(`examples/${f}`) ?? today).sort().at(-1) ?? today);
 const yearFiles = new Map();
 for (const [ym, examples] of hubs) {
   const files = examples.map((e) => e.file);
-  urls.push({ loc: canonicalLoc(`${baseUrl}${monthHubPath(ym)}`), lastmod: newest(files), changefreq: "weekly", priority: 0.6 });
+  // Thin months are noindex (build-route-pages.mjs); a sitemap lists only pages meant for the index.
+  if (examples.length >= THIN_MONTH_HUB) {
+    urls.push({ loc: canonicalLoc(`${baseUrl}${monthHubPath(ym)}`), lastmod: newest(files), changefreq: "weekly", priority: 0.6 });
+  }
   yearFiles.set(ym.slice(0, 4), [...(yearFiles.get(ym.slice(0, 4)) ?? []), ...files]);
 }
 for (const [year, files] of yearFiles) {

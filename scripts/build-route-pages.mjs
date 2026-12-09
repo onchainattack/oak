@@ -3,7 +3,7 @@ import path from "node:path";
 import { TOP_LEVEL_DOCUMENTS } from "./site-documents.mjs";
 import { buildRouteMap, rewriteRelativeLinks } from "./site-links.mjs";
 import {
-  exampleFacts, exampleSearchTitle, gitDates, lossValue, monthHubPath, monthHubTitle, monthHubs,
+  exampleFacts, exampleSearchTitle, gitDates, lossValue, monthHubPath, monthHubTitle, monthHubs, THIN_MONTH_HUB,
   yearHubPath, yearHubTitle,
 } from "./seo.mjs";
 import { hubCard, incidentCard, techniqueCard } from "./og-image.mjs";
@@ -90,6 +90,8 @@ const route = (pathname, title, description, priority = 0.5, content = {}) => ({
   // Site path of this page's social card (written under dist/og/); "" = banner.
   ogImage: content.ogImage ?? "",
   ogAlt: content.ogAlt ?? "",
+  // Kept for readers, kept out of Google's index (and out of the sitemap).
+  noindex: content.noindex ?? false,
 });
 
 const canonicalUrlForPath = (pathname) => `${baseUrl}${pathname === "/" ? "/" : `${pathname}/`}`;
@@ -272,6 +274,12 @@ const htmlForRoute = (template, meta) => {
   return [
     [/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(fullTitle)}</title>`],
     [/<link rel="canonical" href="[^"]+" \/>/, `<link rel="canonical" href="${canonicalUrl}" />`],
+    [
+      /<meta name="robots" content="[^"]+" \/>/,
+      meta.noindex
+        ? `<meta name="robots" content="noindex, follow" />`
+        : `<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />`,
+    ],
     [
       /<meta\s+name="description"\s+content="[^"]+"\s*\/>/,
       `<meta name="description" content="${escapeHtml(meta.description)}" />`,
@@ -927,6 +935,11 @@ const hubOg = async (sitePath, kicker, period, examples) => {
   await writeOg(sitePath, hubCard(root, { kicker, period, count: examples.length, top: topByLoss(examples) }));
   return sitePath;
 };
+// A month with one or two incidents makes a page that repeats the incident
+// pages it links to; Search Console left such pages "crawled, not indexed".
+// They stay for readers and keep passing links (noindex, follow); the year
+// page is the indexable listing for those months.
+const isThinMonthHub = (examples) => examples.length < THIN_MONTH_HUB;
 const hubList = (examples) => [...examples].sort(byIncidentDateDesc).map(hubLink);
 const years = new Map();
 for (const [ym, examples] of hubs) {
@@ -943,6 +956,7 @@ for (const [ym, examples] of hubs) {
       ogAlt: `${title}: ${examples.length} incidents`,
       intro: `${examples.length} incidents. Each links to a full write-up: timeline, OAK Techniques, attacker addresses and fund flow, with sources.`,
       isStatic: true,
+      noindex: isThinMonthHub(examples),
       crumbs: [{ name: "Incidents", path: "/incidents/" }, { name: year, path: `${yearHubPath(year)}/` }],
       jsonLd: [{
         "@type": "CollectionPage",

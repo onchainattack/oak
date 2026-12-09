@@ -103,6 +103,8 @@ export const exampleSearchTitle = (facts) => {
   return facts.loss ? `${head}: ${facts.loss}` : head;
 };
 
+// Month hubs with fewer incidents than this are noindex and left out of the sitemap.
+export const THIN_MONTH_HUB = 3;
 export const monthHubPath = (ym) => `/incidents/${ym.slice(0, 4)}/${ym.slice(5, 7)}`;
 export const yearHubPath = (year) => `/incidents/${year}`;
 export const monthHubTitle = (ym) =>
