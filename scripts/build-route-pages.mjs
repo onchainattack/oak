@@ -654,6 +654,9 @@ for (const technique of oak.techniques ?? []) {
   routes.push(
     route(`/technique/${technique.id}`, meta.title, meta.description, 0.7, {
       doc: technique.source_file,
+      // A deprecated Technique's page is a short tombstone pointing to its
+      // successor: kept so stored IDs resolve, not offered to search.
+      noindex: technique.maturity === "deprecated",
       ogImage,
       ogAlt: `${technique.id} ${technique.name} — OAK Technique`,
       crumbs: (technique.parent_tactics ?? []).slice(0, 1).map((id) => ({

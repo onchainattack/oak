@@ -49,6 +49,7 @@ push(`${baseUrl}/contribute`, 0.5, "monthly");
 
 // Per-Technique
 for (const t of oak.techniques ?? []) {
+  if (t.maturity === "deprecated") continue; // noindex tombstone (build-route-pages.mjs)
   push(`${baseUrl}/technique/${t.id}`, 0.7, "monthly", t.source_file);
 }
 
