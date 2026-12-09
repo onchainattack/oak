@@ -70,6 +70,13 @@ const ID_PATTERNS = [
   { re: /\bOAK-S(\d{2,})\b/g, route: "software" },
   { re: /\bOAK-G(\d{2,})\b/g, route: "group" },
 ];
+let knownOakIdsCache = null;
+const knownOakIds = () => {
+  knownOakIdsCache ??= new Set(
+    ["techniques", "mitigations", "software", "groups"].flatMap((k) => (oak[k] ?? []).map((item) => item.id)),
+  );
+  return knownOakIdsCache;
+};
 const linkifyOakIds = (html) => {
   // Split HTML into tag and text segments; transform only text segments.
   const parts = html.split(/(<[^>]+>)/g);
@@ -90,6 +97,9 @@ const linkifyOakIds = (html) => {
     for (const { re, route } of ID_PATTERNS) {
       text = text.replace(re, (match) => {
         const slug = match; // OAK-Txx.yyy or OAK-Mxx etc — kept verbatim
+        // Only link IDs that have a page. Candidate sub-Techniques named in
+        // TAXONOMY-GAPS (e.g. OAK-T9.004.001) have none, and a link to them is a 404.
+        if (!knownOakIds().has(slug)) return match;
         return `<a href="/${route}/${slug}/" class="oak-id-link" data-oak-id="${slug}">${match}</a>`;
       });
     }

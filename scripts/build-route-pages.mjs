@@ -184,7 +184,7 @@ const linkList = (links) =>
   `<ul class="pr-list">${links
     .map(
       ({ href, label, note }) =>
-        `<li><a href="${escapeHtml(href)}">${escapeHtml(label)}</a>${
+        `<li>${href ? `<a href="${escapeHtml(href)}">${escapeHtml(label)}</a>` : escapeHtml(label)}${
           note ? ` <span class="pr-note">— ${escapeHtml(note)}</span>` : ""
         }</li>`,
     )
@@ -347,14 +347,21 @@ const softwareByTechnique = indexBy(oak.software, "observed_techniques");
 const softwareByGroup = indexBy(oak.software, "used_by_groups");
 const examplesByTechnique = indexBy(oak.examples, "techniques");
 
-const techniqueLink = (id) => ({
-  href: `/technique/${id}/`,
-  label: `${id} ${techniqueById.get(id)?.name ?? ""}`.trim(),
-});
 const tacticLink = (id) => ({
   href: `/tactic/${id}/`,
   label: `${id} ${tacticById.get(id)?.name ?? ""}`.trim(),
 });
+// Examples may declare a bare Tactic (OAK-T11) or a candidate sub-Technique
+// with no page yet. Send the first to its Tactic page and give the second no
+// href, so neither becomes a link to a 404.
+const isTacticId = (id) => /^OAK-T\d+$/.test(id);
+const techniqueLink = (id) =>
+  isTacticId(id)
+    ? tacticLink(id)
+    : {
+        href: techniqueById.has(id) ? `/technique/${id}/` : "",
+        label: `${id} ${techniqueById.get(id)?.name ?? ""}`.trim(),
+      };
 const mitigationLink = (id) => ({
   href: `/mitigation/${id}/`,
   label: `${id} ${mitigationById.get(id)?.name ?? ""}`.trim(),
@@ -859,11 +866,13 @@ for (const example of oak.examples ?? []) {
           publisher: { "@id": `${baseUrl}/#organization` },
           isPartOf: { "@id": `${baseUrl}/#dataset` },
           inLanguage: "en",
-          about: (example.techniques ?? []).map((id) => ({
-            "@type": "DefinedTerm",
-            "@id": canonicalUrlForPath(`/technique/${id}`),
-            name: `${id} ${techniqueById.get(id)?.name ?? ""}`.trim(),
-          })),
+          about: (example.techniques ?? [])
+            .filter((id) => isTacticId(id) ? tacticById.has(id) : techniqueById.has(id))
+            .map((id) => ({
+              "@type": "DefinedTerm",
+              "@id": canonicalUrlForPath(isTacticId(id) ? `/tactic/${id}` : `/technique/${id}`),
+              name: `${id} ${(isTacticId(id) ? tacticById : techniqueById).get(id)?.name ?? ""}`.trim(),
+            })),
           keywords: [facts.victim, facts.verb && `${facts.victim} ${facts.verb}`, "crypto hack", "on-chain attack"]
             .filter(Boolean)
             .join(", "),

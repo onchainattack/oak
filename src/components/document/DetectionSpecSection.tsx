@@ -63,7 +63,8 @@ export default function DetectionSpecSection({
         <strong>{spec.maturity}</strong> · {spec.license}
         {spec.maintainer && <> · maintained by <code>{spec.maintainer}</code></>}
         {" · "}
-        <a className="link-row inline" href={hrefForDoc(spec.path)}>
+        {/* The raw YAML is published at /specs/…; there is no /document/ page for it. */}
+        <a className="link-row inline" href={`/${spec.path}`}>
           source ({spec.path})
         </a>
       </p>

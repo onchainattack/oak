@@ -73,18 +73,82 @@ export const buildRouteMap = (oak, investigationFiles = []) => {
  * `unmappedMarkdown` collects those so callers can report instead of
  * silently shipping a disallowed URL.
  */
+// Repository paths copied into dist/ by copy-static-content.mjs. A relative
+// link to anything else (workflows, Python tools, the coverage manifest) has
+// no URL on the site, so it is sent to the file on GitHub instead of a 404.
+export const PUBLISHED_PATHS = [
+  "actors",
+  "data-sources",
+  "examples",
+  "investigations",
+  "mitigations",
+  "software",
+  "specs",
+  "tactics",
+  "techniques",
+  "README.md",
+  "CHANGELOG.md",
+  "METHODOLOGY.md",
+  "TAXONOMY-AUDIT.md",
+  "CALIBRATION.md",
+  "PLS.md",
+  "DSR.md",
+  "SPECS.md",
+  "STATS.md",
+  "CODE_OF_CONDUCT.md",
+  "CONTRIBUTING.md",
+  "CORRECTIONS.md",
+  "COVERAGE.md",
+  "CROSSWALK.md",
+  "DISCLAIMER.md",
+  "GLOSSARY.md",
+  "PRIOR-ART.md",
+  "PEER-REVIEW.md",
+  "ROADMAP.md",
+  "SECURITY.md",
+  "TAXONOMY-GAPS.md",
+  "VERSIONING.md",
+  "COVERAGE-TARGETS.md",
+  "RESEARCH-CADENCE.md",
+  "BACKLOG.md",
+  "LICENSE-code",
+  "LICENSE-content",
+  "citations.bib",
+  "tools/oak.json",
+  "tools/oak-stix.json",
+  "tools/embedded.json",
+];
+const REPO_BLOB = "https://github.com/onchainattack/oak/blob/main/";
+// Folders are copied to dist/ but have no index page, and GitHub Pages answers
+// 404 for a bare directory. Send a link to a folder to the page that lists it.
+const DIRECTORY_ROUTES = new Map([
+  ["techniques", "/matrix/"],
+  ["tactics", "/matrix/"],
+  ["examples", "/incidents/"],
+  ["actors", "/actors/"],
+  ["mitigations", "/mitigations/"],
+  ["software", "/software/"],
+  ["data-sources", "/datasources/"],
+  ["specs", "/document/SPECS/"],
+]);
+const isPublished = (repoPath) =>
+  repoPath.startsWith("public/") ||
+  PUBLISHED_PATHS.some((p) => repoPath === p || repoPath.startsWith(`${p}/`));
+
 export const rewriteRelativeLinks = (html, docPath, routeForSource, unmappedMarkdown) =>
   html.replace(/\s(href|src)="([^"]*)"/g, (match, attr, value) => {
     if (!value || ABSOLUTE_HREF.test(value)) return match;
     const [target, hash] = value.split("#");
     if (!target) return match;
     const resolved = resolveRepoPath(docPath, target);
-    const mapped = routeForSource.get(resolved);
+    const mapped = routeForSource.get(resolved) ?? DIRECTORY_ROUTES.get(resolved.replace(/\/$/, ""));
     if (!mapped && resolved.endsWith(".md") && unmappedMarkdown) {
       unmappedMarkdown.add(`${docPath} → ${resolved}`);
     }
     const anchored = resolved.startsWith("public/")
       ? `/${resolved.slice("public/".length)}`
-      : `/${resolved}`;
+      : isPublished(resolved)
+        ? `/${resolved}`
+        : `${REPO_BLOB}${resolved}`;
     return ` ${attr}="${mapped ?? anchored}${hash ? `#${hash}` : ""}"`;
   });
