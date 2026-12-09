@@ -4,6 +4,61 @@ All notable changes to OAK are documented here. The format follows [Keep a Chang
 
 ## [Unreleased]
 
+_Nothing yet._
+
+## [0.9.0] — 2026-12-09 — the source-pass release
+
+The first snapshot since 0.8.0 (2026-09-07), three months and 96 commits. The theme is trust: every example now cites a source a reader can open, a mechanism that did not match its source was corrected or withdrawn before new volume was added, and ten Techniques that no documented incident supports were deprecated. Nothing is breaking in the schema sense: no ID was renamed or reused, deprecated IDs stay resolvable, and every export change is additive. But consumers who **stored classifications or example IDs** have work to do; that comes first below.
+
+Snapshot counts at 0.9: **17** Tactics · **157** Technique IDs (**145** active, 12 deprecated) · **156** detection specs · **20** Threat Actors · **50** Mitigations · **41** Software · **12** Data Sources · **705** worked examples (plus **138** withdrawn example IDs published as tombstones) · **1557** bibtex entries. Content snapshot `snapshot/2026-12-09`.
+
+### Read this first — what a consumer must act on
+
+1. **Ten Techniques deprecated since 0.8** (all tombstoned, resolvable, never reused). Two have a successor; eight have none, because no documented incident was found behind them, so the right action is to drop the mapping or use the replacement named in each section below.
+
+   | Deprecated | Date | Successor |
+   |---|---|---|
+   | `OAK-T9.012` Initial Liquidity Sandwich | 2026-10-11 | none (`OAK-T5.004` for ordinary sandwiching) |
+   | `OAK-T10.008` Bridge Observer Signature Scope Truncation | 2026-10-11 | none (THORChain 2026-05 → `OAK-T10.001`) |
+   | `OAK-T16.003` Delegation-Cluster Vote Takeover | 2026-11-27 | `OAK-T16.002` (Compound Proposal 289) |
+   | `OAK-T17.005` TWAP Oracle Manipulation via Multi-Block MEV | 2026-11-27 | none |
+   | `OAK-T7.006` DeFi Yield-Strategy Laundering | 2026-11-27 | none (keep each file's T7.001 / T7.003 / T7.005) |
+   | `OAK-T10.004` Optimistic-Bridge Fraud-Proof Gap | 2026-11-27 | none (Nomad 2022-08 → `OAK-T10.002`) |
+   | `OAK-T16.004` Snapshot / Off-Chain Voting Exploitation | 2026-11-27 | none (Tornado Cash 2023-05 → `OAK-T16.005` + `OAK-T9.003`) |
+   | `OAK-T7.010` Travel Rule Evasion | 2026-11-27 | none |
+   | `OAK-T10.006` Cross-Chain Governance Relay Attack | 2026-11-27 | `OAK-T10.009` for Stake DAO 2026-05 and The Sandbox 2026-08 |
+   | `OAK-T12.003` Royalty Bypass / Marketplace Manipulation | 2026-11-28 | none (`OAK-M13` re-mapped to `OAK-T9.006.002`) |
+
+2. **Two Technique splits and several reclassifications.** `OAK-T9.004` was split on 2026-10-11: accounting and invariant bugs moved to the new `OAK-T9.016`, stolen operator keys to the new `OAK-T11.014` (35 examples re-mapped; table below). KelpDAO 2026-04 moved from `OAK-T10.001` to `OAK-T10.002.001`; THORChain 2026-05-15 from `OAK-T10.008` to `OAK-T10.001`. Smaller moves are listed in the sections below and in `CORRECTIONS.md`.
+3. **138 example IDs were withdrawn**: 110 quarantined because no credible public record exists as written, 28 merged into a surviving duplicate. They no longer appear in `examples`; each is listed in `tools/oak.json` under `withdrawn_examples` with its status, date, reason and, for merges, `superseded_by`. Re-pull and drop or redirect stored IDs.
+4. **Export additions** (additive; no existing key changed shape). `tools/oak.json` gains `withdrawn_examples` (top level) and, on every example, `root_cause_evidence` (which source established the mechanism, and how settled it is: `confirmed` / `corroborated` / `reported` / `disputed`; 245 examples carry one) and `fund_flow` (the parsed `oak-flow` graph of wallets and transfers; 82 examples). The relationship graph is emitted in full (schema row 0.9 in `VERSIONING.md`: `demonstrates`, `belongs-to`, `subtechnique-of`, `attributed-to`), and the STIX bundle carries `x-oak-incident` objects. The relationship total is 2,475, down from 2,679 when the full graph was first emitted on 2026-09-17, mostly because withdrawn examples and deprecated Techniques no longer emit `demonstrates` edges.
+
+### Added — what a defender can now do with an incident (2026-10-30 onward)
+
+- **Every single-incident example is replayable end to end**: a `## Timeline (UTC)` covering entry → preparation → execution → funds → response, with an OAK Technique on each step and every address and transaction hash written in full and linked (`tools/check_timeline.py`).
+- **Fund flow as data**: the `oak-flow` block (`tools/check_flow.py`), drawn as an interactive graph on incident pages; a cross-incident address index; and a keyless tracer, `tools/explorer.py` (Blockscout, public RPC, Routescan, mempool.space, Solana and Tron), used to trace October–December 2026 incidents (Binance, Mercado Bitcoin, X100 and others).
+- **Root-cause evidence on every new example** (`tools/check_root_cause.py`): which source established the mechanism, and a same-day third-party analysis is never `confirmed`.
+- **Mitigations must say what, where and why, tied to a real incident** (`tools/check_mitigations.py`); `OAK-M49` and `OAK-M50` added (48 → 50).
+- **`OAK-T7.011` Self-Minted Token Pool Laundering** (described below), and the `OAK-T9.016` / `OAK-T11.014` split.
+
+### Added — worked examples
+
+Monthly sweeps from 2026-09-07 to 2026-12-08, including Bitget (\$351.6M), Binance 2026-10 (~\$6.3B, the reference example, traced by OAK and followed through laundering into December), Mercado Bitcoin, Ledger / CryptoBilis, Chainflip (two incidents), KelpDAO's correction, ApeChain, Bebop, Hydration and Hegic; and ten incidents OAK lacked that the deprecation searches turned up (2026-11-30). Net 693 → 705 after withdrawals.
+
+### Changed — gates in `npm run check`
+
+New or newly wired: `check_sourcing --ci --max 0` (an example with no citable source fails), `check_root_cause`, `check_timeline`, `check_flow`, `check_mitigations`, the coverage and quality gates, and `build_coverage --check` (`COVERAGE.md` is generated from `coverage/manifest.yml` and fails when stale).
+
+### Known gaps at 0.9
+
+- 50 timelines dated before 2026-09 break a timeline rule (`check_timeline.py --legacy`), 257 examples have no fund-flow row, and 184 Technique and mitigation sections still carry generic advice (`check_mitigations.py --legacy`). These are reported, not gated, for files older than the rules.
+- As of the 2026-11-27 quality review, 466 `citations.bib` entries are unpinned (no specific URL), many no longer cited; the 193 files with no inline URL have not had a full audit pass.
+- The coverage manifest has 30 forward-drift edges (vendors credited with a Technique that the Technique's prose does not back).
+- `schema_version` in `tools/oak.json` is still `"2"` while OAK versions count `0.x`; pin on `schema_version` for shape and on the snapshot tag for content.
+
+The detailed record of the line follows, as it was logged while the work landed.
+
+
 ### Added — new Technique
 
 - **[`OAK-T7.011`](techniques/T7.011-self-minted-token-pool-laundering.md) — Self-Minted Token Pool Laundering** (156 → 157). The launderer mints a worthless token, pairs it in a pool they control, buys it with stolen funds from one wallet set and sells it to another, so no transfer links the two. Observed with the Binance 2026 proceeds on NEAR: six tokens, all identified on-chain by OAK, four of whose creators were funded directly by Elliptic-blocklisted accounts. Elliptic reports the same method on Tron for Bybit 2025. It is not aggregator routing (T7.007), which hides funds in real liquidity; here the giveaway is the creator's funding and the pool's handful of traders. Spec `specs/T7.011-*.yml`; coverage manifest synced. The T7 tactic page now lists T7.007–T7.011, which it had been missing.
