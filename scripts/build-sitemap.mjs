@@ -1,6 +1,6 @@
 import { readFile, readdir, writeFile, mkdir } from "node:fs/promises";
 import path from "node:path";
-import { TOP_LEVEL_DOCUMENTS } from "./site-documents.mjs";
+import { isSupersededInvestigation, TOP_LEVEL_DOCUMENTS, UNINDEXED_DOCUMENTS } from "./site-documents.mjs";
 import { gitDates, monthHubPath, monthHubs, THIN_MONTH_HUB, yearHubPath } from "./seo.mjs";
 
 const root = process.cwd();
@@ -84,11 +84,13 @@ for (const ds of oak.data_sources ?? oak.dataSources ?? []) {
 // Top-level documents (markdown pages indexed via the in-app viewer; .md is
 // stripped from the URL surface and restored at lookup time)
 for (const doc of TOP_LEVEL_DOCUMENTS) {
+  if (UNINDEXED_DOCUMENTS.has(doc)) continue; // noindex (site-documents.mjs)
   push(`${baseUrl}/document/${doc}`, 0.5, "monthly", `${doc}.md`);
 }
 
 // Investigations — long-form incident write-ups, opened as documents
 for (const file of (await readdir(path.join(root, "investigations"))).filter((f) => f.endsWith(".md"))) {
+  if (isSupersededInvestigation(await readFile(path.join(root, "investigations", file), "utf8"))) continue;
   push(`${baseUrl}/document/investigations/${file.replace(/\.md$/, "")}`, 0.5, "monthly", `investigations/${file}`);
 }
 

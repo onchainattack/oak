@@ -46,9 +46,24 @@ for (const file of htmlFiles) {
   }
 }
 
+// The sitemap lists only pages meant for the index: each must exist and must
+// not say noindex. A mismatch tells Google two opposite things about one URL.
+const sitemap = await readFile(path.join(dist, "sitemap.xml"), "utf8");
+const sitemapProblems = [];
+for (const [, loc] of sitemap.matchAll(/<loc>https:\/\/onchainattack\.org(\/[^<]*)<\/loc>/g)) {
+  const page = path.join(dist, loc, "index.html");
+  if (!existsSync(page)) sitemapProblems.push(`${loc} (no page)`);
+  else if (/<meta name="robots" content="noindex/.test(await readFile(page, "utf8"))) sitemapProblems.push(`${loc} (noindex)`);
+}
+if (sitemapProblems.length) {
+  console.error(`FAIL: ${sitemapProblems.length} sitemap URL(s) are not indexable pages:`);
+  for (const p of sitemapProblems.slice(0, 40)) console.error(`  ${p}`);
+  process.exit(1);
+}
+
 if (broken.size) {
   console.error(`FAIL: ${broken.size} internal link target(s) are not served by the site:`);
   for (const [t, from] of [...broken].slice(0, 40)) console.error(`  ${site}${t}  <- ${from}`);
   process.exit(1);
 }
-console.log(`OK: every internal link in ${htmlFiles.length} pages resolves.`);
+console.log(`OK: every internal link in ${htmlFiles.length} pages resolves; every sitemap URL is an indexable page.`);

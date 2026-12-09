@@ -1,6 +1,6 @@
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { TOP_LEVEL_DOCUMENTS } from "./site-documents.mjs";
+import { isSupersededInvestigation, TOP_LEVEL_DOCUMENTS, UNINDEXED_DOCUMENTS } from "./site-documents.mjs";
 import { buildRouteMap, rewriteRelativeLinks } from "./site-links.mjs";
 import {
   exampleFacts, exampleSearchTitle, gitDates, lossValue, monthHubPath, monthHubTitle, monthHubs, THIN_MONTH_HUB,
@@ -782,6 +782,7 @@ for (const doc of TOP_LEVEL_DOCUMENTS) {
     route(`/document/${doc}`, meta.title, meta.description, 0.5, {
       doc: `${doc}.md`,
       kicker: "Document",
+      noindex: UNINDEXED_DOCUMENTS.has(doc),
     }),
   );
 }
@@ -797,6 +798,7 @@ for (const file of investigationFiles) {
     route(`/document/investigations/${slug}`, meta.title, meta.description, 0.5, {
       doc: `investigations/${file}`,
       kicker: "Investigation",
+      noindex: isSupersededInvestigation(await readFile(path.join(root, "investigations", file), "utf8")),
     }),
   );
 }

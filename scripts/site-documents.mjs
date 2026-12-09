@@ -31,3 +31,26 @@ export const TOP_LEVEL_DOCUMENTS = [
   "CORRECTIONS",
   "VERSIONING",
 ];
+
+// Documents about running the project rather than about attacks. They stay
+// published for contributors, but are noindex and left out of the sitemap:
+// nobody searches for them, and to a search engine they are thin pages that
+// lower its opinion of the site as a whole.
+export const UNINDEXED_DOCUMENTS = new Set([
+  "ROADMAP",
+  "TAXONOMY-AUDIT",
+  "COVERAGE-TARGETS",
+  "CALIBRATION",
+  "PLS",
+  "DSR",
+  "STATS",
+  "BACKLOG",
+  "RESEARCH-CADENCE",
+  "CODE_OF_CONDUCT",
+  "SECURITY",
+  "PEER-REVIEW",
+]);
+
+// An investigation whose own status line says it is superseded is kept as a
+// record but not offered to search; the corrected example is.
+export const isSupersededInvestigation = (markdown) => /^\*\*Status:\*\*\s*SUPERSEDED/m.test(markdown);
