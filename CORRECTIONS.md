@@ -74,7 +74,11 @@ Found by the new `tools/check_technique_names.py`. These files used IDs from an 
 | `2023-11-poloniex` | **OAK-T4.001** "Private Key / Seed Phrase Compromise", listed on the T4.001 page | OAK-T11.014, listed on that page |
 | `2020-09-eminence-defi-flash-loan-exploit` | **OAK-T5.002** "Flash Loan-Funded Drain" (T5.002 is Slow LP Trickle Removal), listed on the T5.002 page; a cross-reference to a T5.002 file that does not exist | OAK-T9.002 (Flash-Loan-Enabled Exploit), listed on that page; the cross-reference points at the T9.002 page |
 
-18 older mismatches remain, listed by `python3 tools/check_technique_names.py --legacy` and in ROADMAP. Atomic Wallet's root cause is still filed under OAK-T4.001; no Technique fits a user-key theft whose vector is undisclosed, and that is the maintainer's call.
+17 older mismatches remain, listed by `python3 tools/check_technique_names.py --legacy` and in ROADMAP.
+
+| File | Was | Now |
+|---|---|---|
+| `2023-06-atomic-wallet` | root cause **OAK-T4.001** "Private Key / Seed Phrase Compromise" (T4.001 is Permit2); filed as OAK's "canonical" OAK-T11.002 and OAK-T15.002 case, with the vector stated as a compromised build pipeline and malicious update, "per public reporting and the litigation record" | `none` (a taxonomy gap): Atomic Wallet lists four possible causes and confirms none, and no read source establishes one. Removed from the T4.001 page; on T11.002 and T15.002 it is listed as *not filed*; the supply-chain claim is removed from those pages, from OAK-G01, OAK-M21 and OAK-M40. Maintainer's decision, 2026-12-18 |
 
 ### 2026-12-18 — Quick-card backfill, batch 3: T4.003 mislabel, a fabricated reference
 
