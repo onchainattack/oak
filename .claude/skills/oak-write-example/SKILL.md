@@ -29,6 +29,7 @@ Read `template.md` in this skill's folder for the exact skeleton. The format rul
 - Escape dollar signs as `\$`. Use plain, concrete English with no hype.
 - **Fund flow:** required for examples dated 2026-11 or later. Use the `oak-trace-funds` skill to fill it.
 - **Defender quick card:** generated, never written by hand (`tools/quick_card.py`). It needs a four-part title (`Project — what happened — venue / chain — date`), the primary Technique first in **OAK Techniques observed** (or `none — …`), a bold control in **Key teaching point**, and a Root-cause evidence confidence. `python3 tools/check_quick_card.py` checks it.
+- **Technique IDs with their names:** in **OAK Techniques observed**, follow each ID with the Technique's name as its page title gives it, e.g. `**OAK-T11.014** (Operator Privileged-Key Compromise — …)`. Take both from `techniques/`, not from an older example: IDs were renumbered. `python3 tools/check_technique_names.py` checks it.
 
 ## After writing
 

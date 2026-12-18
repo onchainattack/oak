@@ -64,6 +64,18 @@ If something on OAK is wrong about you or your work, write to us. We'll fix it.
 
 ## Correction log
 
+### 2026-12-18 — Technique IDs that did not mean what their label said
+
+Found by the new `tools/check_technique_names.py`. These files used IDs from an older numbering.
+
+| File | Was | Now |
+|---|---|---|
+| `2018-07-bancor` | primary **OAK-T4.001** "Private Key / Seed Phrase Compromise" (T4.001 is Permit2 Signature-Based Authority Misuse), listed on the T4.001 page; text called operator key compromise a T11 taxonomy gap | primary OAK-T11.014 (Operator Privileged-Key Compromise), listed on that page; the gap remark removed, since T11.014 now exists |
+| `2023-11-poloniex` | **OAK-T4.001** "Private Key / Seed Phrase Compromise", listed on the T4.001 page | OAK-T11.014, listed on that page |
+| `2020-09-eminence-defi-flash-loan-exploit` | **OAK-T5.002** "Flash Loan-Funded Drain" (T5.002 is Slow LP Trickle Removal), listed on the T5.002 page; a cross-reference to a T5.002 file that does not exist | OAK-T9.002 (Flash-Loan-Enabled Exploit), listed on that page; the cross-reference points at the T9.002 page |
+
+18 older mismatches remain, listed by `python3 tools/check_technique_names.py --legacy` and in ROADMAP. Atomic Wallet's root cause is still filed under OAK-T4.001; no Technique fits a user-key theft whose vector is undisclosed, and that is the maintainer's call.
+
 ### 2026-12-18 — Quick-card backfill, batch 3: T4.003 mislabel, a fabricated reference
 
 | File | Was | Now |

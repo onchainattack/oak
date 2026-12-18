@@ -127,6 +127,10 @@ The fields it reads, which `tools/check_quick_card.py` (part of `npm run check`)
 
 Addresses to watch come from the Fund flow nodes whose role is `attacker-eoa`, `attack-contract`, `attacker-receiver`, `attacker-holding`, `intermediary` or `unknown`; victims and shared infrastructure (DEX pools, bridges, mixers, exchanges) are left out. Older examples are listed by `python3 tools/check_quick_card.py --legacy`.
 
+## Technique IDs carry their own name
+
+In `**OAK Techniques observed:**`, write the Technique's name right after its ID: `**OAK-T9.004** (Access-Control Misconfiguration — what happened here)`. The ID decides which Technique page, coverage row and quick card the incident lands on; the name lets a reader, and `tools/check_technique_names.py` (part of `npm run check`), see that the ID means what the author thought. OAK has renumbered Techniques, and older files kept old meanings: KuCoin, Liquid and AscendEX sat for months under `OAK-T4.003 (Private-Key Theft)` while OAK-T4.003 is Address Poisoning. A close paraphrase passes; a name that shares no word with the real one fails for examples dated 2026-11 or later. `python3 tools/check_technique_names.py --legacy` lists the older mismatches, with the Technique the written name fits best.
+
 ## Mitigations: what, how, why — tied to a real case
 
 A mitigation that names no incident is a slogan. Every mitigation bullet in a Technique's `## Mitigations`, and every `## How it applies` in a mitigation file, answers three questions:
