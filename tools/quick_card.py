@@ -40,7 +40,7 @@ SCOPE_FROM = "2026-11"
 
 def _plain(md: str) -> str:
     s = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", md)
-    s = s.replace("**", "").replace("\\$", "$").replace("`", "")
+    s = s.replace("**", "").replace("\\$", "$").replace("\\~", "~").replace("`", "")
     return re.sub(r"\s+", " ", s).strip()
 
 
