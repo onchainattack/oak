@@ -22,7 +22,6 @@
 # both written in the v0.1 bulk release to fill coverage cells. It was merged
 # and corrected on 2026-09-12 (see examples/2023-08-exactly-protocol.md).
 
-distinct	2014-02-mt-gox.md	2010-07-mtgox-bitcoin-exchange-launch.md	# 2010 launch vs the 2011-2014 collapse
 distinct	2021-10-cream-finance.md	2021-09-vee-finance.md	# different protocols, different chains, both oracle manipulation
 distinct	2021-2023-uranium-finance-exploit-seizure.md	2021-04-uranium-finance.md	# 2021 exploit vs the 2023-2025 seizure proceeding
 distinct	2022-04-ronin-discord.md	2022-03-ronin-bridge.md	# bridge key compromise vs the Discord-impersonation follow-on
