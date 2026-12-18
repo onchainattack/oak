@@ -33,7 +33,8 @@ Tactics where the documented incident count for an active year falls below the t
 - **T1 × 2026** (Token Genesis) — 3 / target ≥5
 - **T2 × 2023** (Liquidity Establishment) — 2 / target ≥3
 - **T2 × 2026** (Liquidity Establishment) — 2 / target ≥3
-- **T4 × 2021** (Access Acquisition) — 3 / target ≥4
+- **T4 × 2020** (Access Acquisition) — 3 / target ≥4
+- **T4 × 2021** (Access Acquisition) — 1 / target ≥4
 - **T8 × 2020** (Operator Continuity / Attribution Signals) — 2 / target ≥3
 - **T10 × 2024** (Bridge / Cross-Chain) — 1 / target ≥3
 - **T12 × 2025** (NFT-Specific) — 1 / target ≥2

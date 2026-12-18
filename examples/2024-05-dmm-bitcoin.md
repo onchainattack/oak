@@ -1,4 +1,4 @@
-# DMM Bitcoin exchange hack — Bitcoin — 2024-05-31
+# DMM Bitcoin — wallet-vendor employee compromised, a legitimate withdrawal request altered, 4,502.9 BTC drained — Japanese exchange / Bitcoin — 2024-05-31
 
 **Corrected 2026-10-11:** formal attribution added (FBI + DC3 + Japan NPA named TraderTraitor, a Lazarus subgroup, on 2024-12-23 (US time; 12-24 in Japan)) replacing "suspected / no formal attribution"; analytics credit corrected from Chainalysis to ZachXBT and Elliptic; entry path (Ginco recruiter lure) added.
 
@@ -6,7 +6,7 @@
 **OAK Techniques observed:** **OAK-T11.001** (Third-Party Signing-Vendor UI / Signing-Flow Compromise — broadly construed; the exchange's hot-wallet signing infrastructure was compromised, enabling the single-transaction 4,502.9 BTC drain). **OAK-T7.001** (Mixer-Routed Laundering — the extracted Bitcoin was subsequently routed through laundering infrastructure, with blockchain analytics firms tracing flow patterns characteristic of organised laundering operations).
 **OAK-Gnn:** [OAK-G01 Lazarus Group / DPRK-attributed](../actors/OAK-G01-lazarus.md) (formally attributed by the FBI, DC3 and Japan's NPA on 2024-12-23 (US time; 12-24 in Japan) to TraderTraitor, a DPRK/Lazarus-linked subgroup).
 **Attribution:** **confirmed** On-chain analysts (ZachXBT, Elliptic) linked the extraction and laundering to Lazarus-pattern activity in mid-2024, and on 2024-12-23 (US time; 12-24 in Japan) the FBI, DoD Cyber Crime Center (DC3) and Japan's National Police Agency jointly attributed the theft (about \$308M) to TraderTraitor, a Lazarus subgroup. Per the FBI, the intrusion began in late March 2024 when a purported LinkedIn recruiter approached a Ginco employee with a malicious GitHub-hosted pre-employment test; in late May the actors used that access to manipulate a legitimate DMM transaction request.
-**Key teaching point:** **DMM Bitcoin is the canonical 2024 Japanese-exchange "Ginco-wallet-as-signing-vendor" case: DMM Bitcoin used the Ginco wallet platform for custody operations, and the compromise surface was the wallet vendor's infrastructure rather than DMM Bitcoin's own internal systems — making this a structural Japanese precursor to the Safe{Wallet} / Bybit 2025 T11.001 UI-substitution pattern, in which the signing-vendor (not the exchange) was the proximate compromise surface.** The DMM Bitcoin parent company committed to reimbursing users, raising approximately \$320M (55 billion yen) through a capital increase to cover the loss — a model consistent with the Japanese "parent-company-as-backstop" remediation pattern established by Fisco (Zaif) and Remixpoint (Bitpoint).
+**Key teaching point:** **Verify the destination address and amount of every hot-wallet withdrawal on an independent channel outside the wallet vendor's communications and request flow, enforced at the signing step (OAK's reasoning from the mechanism, not a source recommendation).** DMM Bitcoin is the canonical 2024 Japanese-exchange "Ginco-wallet-as-signing-vendor" case: DMM Bitcoin used the Ginco wallet platform for custody operations, and the compromise surface was the wallet vendor's infrastructure rather than DMM Bitcoin's own internal systems — making this a structural Japanese precursor to the Safe{Wallet} / Bybit 2025 T11.001 UI-substitution pattern, in which the signing-vendor (not the exchange) was the proximate compromise surface.** The DMM Bitcoin parent company committed to reimbursing users, raising approximately \$320M (55 billion yen) through a capital increase to cover the loss — a model consistent with the Japanese "parent-company-as-backstop" remediation pattern established by Fisco (Zaif) and Remixpoint (Bitpoint).
 
 ## Summary
 
@@ -42,6 +42,14 @@ The DMM Bitcoin case is the structural Japanese precursor to the Safe{Wallet} / 
 - **Safe{Wallet} (2025-02):** third-party multisig signing platform's UI build pipeline compromised → exchange cold-to-warm transfer redirected. The vendor was the proximate compromise surface.
 
 Both cases share the T11.001 shape: the customer organisation (exchange) was not the proximate victim of the entry vector; the signing vendor was. The customer's signing-set and threshold remained intact; the vendor's signing-flow infrastructure was manipulated between what the customer approved and what was submitted on-chain. The DMM Bitcoin case is classified at T11.001 (signing-vendor compromise) with formally confirmed OAK-G01 (TraderTraitor) attribution.
+
+## Root-cause evidence
+
+- **Technique:** OAK-T11.001
+- **Source:** <https://www.fbi.gov/news/press-releases/fbi-dc3-and-npa-identification-of-north-korean-cyber-actors-tracked-as-tradertraitor-responsible-for-theft-of-308-million-from-bitcoindmmcom> (FBI, DC3 and Japan NPA joint statement, 2024-12-23; read through the Internet Archive copy because fbi.gov returned 403)
+- **Source type:** government
+- **Confidence:** confirmed
+- **Evidence:** The statement says "In late March 2024, a North Korean cyber actor, masquerading as a recruiter on LinkedIn, contacted an employee at Ginco, a Japan-based enterprise cryptocurrency wallet software company." It says the target received a URL "linked to a malicious Python script under the guise of a pre-employment test", and that "In late-May 2024, the actors likely used this access to manipulate a legitimate transaction request by a DMM employee, resulting in the loss of 4,502.9 BTC". The final step is hedged by the authorities ("likely"). Not established: how the manipulated request was altered and signed, and where DMM's own approval controls sat. OAK did not read DMM Bitcoin's own notices or the FSA notice in this pass.
 
 ## Public references
 

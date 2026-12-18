@@ -64,6 +64,13 @@ If something on OAK is wrong about you or your work, write to us. We'll fix it.
 
 ## Correction log
 
+### 2026-12-18 — Quick-card backfill, batch 3: T4.003 mislabel, a fabricated reference
+
+| File | Was | Now |
+|---|---|---|
+| `2020-09-kucoin`, `2021-08-liquid-global`, `2021-12-ascendex` | primary **OAK-T4.003** labelled "Private-Key Theft" (an old ID; T4.003 is Address Poisoning), and listed on the T4.003 page | primary OAK-T11.014 (Operator Privileged-Key Compromise); backlinks moved to T11.014. KuCoin's key-theft path (social engineering, endpoint compromise) is not established by a source read |
+| `2025-01-phemex` | reference `[zachxbtphemexbybit2025]`, `https://x.com/zachxbt/status/1882500000000000000`, marked "verified" | removed: the round-number post ID returns 404 and no such post was found. The attribution paragraph that cites ZachXBT, Arkham, Merkle Science and SlowMist is unverified and listed for re-check |
+
 ### 2026-12-18 — Quick-card backfill, batch 1: Wormhole facts corrected
 
 | File | Was | Now |
