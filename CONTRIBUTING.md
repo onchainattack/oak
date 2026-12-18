@@ -114,6 +114,19 @@ edges:
 
 **Tracing it yourself:** `python3 tools/explorer.py trace <chain> <seed address> --hops 1 --yaml` follows outgoing transfers without an API key (Blockscout for EVM, mempool.space for Bitcoin). Results are cached in `.cache/explorer/`. Counterfeit tokens (no price and fewer than 1,000 holders) and zero-value transfers are skipped. Around large thefts, address-poisoning bots flood the attacker's wallets with fake "ETH"/"USDT" Transfer events from lookalike addresses, and following them would invent hops that never happened. Review every candidate edge before pasting it in. `examples/2026-10-binance-devops-laptop-service-container-hot-wallet-drain.md` is the reference.
 
+## Defender quick card on worked examples
+
+Every example page opens with a **defender quick card**: what broke, the Techniques, the control that would have stopped it (plus any mitigation bullet on a Technique page that cites this incident), how to check your own system (the primary Technique's detection spec or signals), the addresses to watch, and how settled the root cause is. Nobody writes the card. `tools/quick_card.py` derives it from fields the example already has, so it cannot drift from the text below it, and it is exported as `quick_card` in `tools/oak.json`.
+
+The fields it reads, which `tools/check_quick_card.py` (part of `npm run check`) requires for examples dated 2026-11 or later:
+
+- **Title** in four parts: `Project — what happened, in one clause — venue / chain — date`. The second part is the card's "What broke".
+- **`**OAK Techniques observed:**`** with the primary Technique first, or `none — …` when no Technique fits (a taxonomy gap).
+- **`**Key teaching point:** **<the control, in bold>**`**. The bold sentence is the card's control: a concrete control, not a moral.
+- **`## Root-cause evidence`** with a Confidence.
+
+Addresses to watch come from the Fund flow nodes whose role is `attacker-eoa`, `attack-contract`, `attacker-receiver`, `attacker-holding`, `intermediary` or `unknown`; victims and shared infrastructure (DEX pools, bridges, mixers, exchanges) are left out. Older examples are listed by `python3 tools/check_quick_card.py --legacy`.
+
 ## Mitigations: what, how, why — tied to a real case
 
 A mitigation that names no incident is a slogan. Every mitigation bullet in a Technique's `## Mitigations`, and every `## How it applies` in a mitigation file, answers three questions:

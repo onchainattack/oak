@@ -28,6 +28,7 @@ Read `template.md` in this skill's folder for the exact skeleton. The format rul
 - **Keep it neutral.** Write about mechanism and prevention. Do not name private individuals who are not charged. Fund disposition (returned, laundered) is a fact, not a verdict.
 - Escape dollar signs as `\$`. Use plain, concrete English with no hype.
 - **Fund flow:** required for examples dated 2026-11 or later. Use the `oak-trace-funds` skill to fill it.
+- **Defender quick card:** generated, never written by hand (`tools/quick_card.py`). It needs a four-part title (`Project — what happened — venue / chain — date`), the primary Technique first in **OAK Techniques observed** (or `none — …`), a bold control in **Key teaching point**, and a Root-cause evidence confidence. `python3 tools/check_quick_card.py` checks it.
 
 ## After writing
 

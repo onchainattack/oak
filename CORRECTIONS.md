@@ -64,6 +64,13 @@ If something on OAK is wrong about you or your work, write to us. We'll fix it.
 
 ## Correction log
 
+### 2026-12-18 — Ledger signing-nonce flaw: root cause replaced after Ledger's technical report
+
+| File | Was | Now |
+|---|---|---|
+| `2026-12-ledger-bitcoin-app-taproot-weak-schnorr-nonce-key-recovery` | Bitcoin app versions before 2.6.0 took the Taproot Schnorr nonce "from the hardware RNG alone" (`CX_RND_TRNG`); PR 574 read as the fix; Bitcoin only; confidence corroborated | Ledger's report of 2026-12-15: the Ledger OS function `cx_bn_rng()` returned values whose six lowest bits were always `000001`, and apps signing Schnorr in random-nonce mode used it as the nonce; the TRNG was not affected. Affected: Bitcoin Taproot, Kaspa, Qtum, Acre, Babylon Vault, Core, Hashi, Solar. Fixed in Ledger OS on 2026-12-11; Bitcoin app 2.6.0 (November) only incidentally stopped using the function. unlost.money's custody sweeps (1.07 BTC, 1.59B KAS) added; OAK found the Bitcoin custody address received its funds from 2026-12-11, after Galaxy's 12-01..12-10 window. Confidence confirmed |
+| `techniques/T11.004` | backlink and mitigation bullet described a hardware-RNG-only nonce | describe the biased OS random-number function; the control is unchanged (deterministic or synthetic nonces, plus statistical tests of RNG output) |
+
 ### 2026-11-30 — CrossCurve section of the Q1–Q2 2026 cross-chain cohort
 
 | File | Was | Now |

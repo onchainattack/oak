@@ -1,4 +1,4 @@
-# 149,900.9 USDC sent to an EIP-7702 "Poisoner" lookalike of a counterparty copied from wallet history, swapped to ETH within 21 minutes — Ethereum (USDC) — 2026-12-08
+# Address poisoning, 149,900.9 USDC — the sender copied a lookalike of a known counterparty from wallet history; the lookalike was an EIP-7702 "Poisoner" account and swapped the USDC to ETH within 21 minutes — Ethereum (USDC) — 2026-12-08
 
 **Loss:** **~\$149,901** (Scam Sniffer: "Someone lost \$149,901 in USDC to an address poisoning attack on Ethereum."). OAK's own trace of the transfer finds exactly **149,900.9 USDC** (transaction [`0xb7ebdc56c69fc98b71b62f87ce5a9c237bf8e359813948427a7f2f3af1070b39`](https://etherscan.io/tx/0xb7ebdc56c69fc98b71b62f87ce5a9c237bf8e359813948427a7f2f3af1070b39)). Not frozen or returned in any source read. The USDC was swapped to **103.64530865 ETH**, which OAK finds still unmoved at the lookalike address on 2026-12-11.
 

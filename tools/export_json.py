@@ -50,6 +50,10 @@ Output schema (v2):
          "fund_flow": {"as_of": "...", "nodes": [{"id", "chain", "address", "role", "label"}],
                        "edges": [{"from", "to", "asset", "amount", "tx", "time",
                                   "technique", "verified": "oak|source", "source"}]},
+         "quick_card": {"mechanism", "loss", "primary_technique", "techniques",
+                        "taxonomy_gap", "control", "case_controls": [{"technique", "control"}],
+                        "detection_specs", "watch": [{"address", "chain", "role", "label"}],
+                        "confidence", "source_type"},  # derived; see tools/quick_card.py
          "source_file": "..."}
       ],
       "withdrawn_examples": [
@@ -224,6 +228,7 @@ class Example:
     attribution: str = ""
     root_cause_evidence: list[dict] = field(default_factory=list)
     fund_flow: dict = field(default_factory=dict)
+    quick_card: dict = field(default_factory=dict)
     source_file: str = ""
 
 
@@ -499,6 +504,8 @@ def parse_example(path: Path) -> Example:
             ex.attribution = ma.group(1).lower()
     ex.root_cause_evidence = parse_root_cause_evidence(text)
     ex.fund_flow = parse_fund_flow(text)
+    from quick_card import build as build_quick_card  # tools/quick_card.py
+    ex.quick_card = build_quick_card(text, path.name, ex.root_cause_evidence, ex.fund_flow)
     return ex
 
 

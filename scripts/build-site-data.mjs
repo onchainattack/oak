@@ -293,6 +293,59 @@ const renderFlow = (flow) => {
     `<th>Amount</th><th>OAK</th><th>Tx</th><th>Basis</th></tr></thead><tbody>${rows.join("")}</tbody></table></div></details>`;
 };
 
+// Defender quick card (tools/quick_card.py → oak.json `quick_card`). Generated
+// from the example's own fields, so it cannot drift from the text below it.
+// Placed right after the page title: what broke, the control that would have
+// stopped it, how to check your own system, and which addresses to watch.
+const oakForCards = JSON.parse(await readFile(rel("tools/oak.json"), "utf8"));
+const cardsByDoc = Object.fromEntries(
+  oakForCards.examples.filter((e) => e.quick_card?.control).map((e) => [`examples/${e.file}`, e.quick_card]),
+);
+const techniqueNames = Object.fromEntries(oakForCards.techniques.map((t) => [t.id, t.name]));
+const techLink = (id, hash = "") =>
+  `<a href="/technique/${escapeHtml(id)}/${hash}">${escapeHtml(id)}${techniqueNames[id] ? ` ${escapeHtml(techniqueNames[id])}` : ""}</a>`;
+const quickCardHtml = (docPath) => {
+  const c = cardsByDoc[docPath];
+  if (!c) return "";
+  const rows = [];
+  if (c.mechanism) rows.push(["What broke", escapeHtml(c.mechanism.charAt(0).toUpperCase() + c.mechanism.slice(1))]);
+  rows.push([
+    "Technique",
+    c.primary_technique
+      ? [techLink(c.primary_technique), ...c.techniques.slice(1).map((id) => `<a href="/technique/${escapeHtml(id)}/">${escapeHtml(id)}</a>`)].join(" · ")
+      : "None in OAK yet (taxonomy gap)",
+  ]);
+  const controls = [`<strong>${escapeHtml(c.control)}</strong>`];
+  for (const cc of c.case_controls ?? []) {
+    controls.push(`On ${techLink(cc.technique, "#mitigations")}: ${escapeHtml(cc.control)}`);
+  }
+  rows.push(["Control that would have stopped it", controls.join("<br/>")]);
+  if (c.primary_technique) {
+    rows.push([
+      "Check your own system",
+      c.detection_specs?.length
+        ? `Run the detection spec on ${techLink(c.primary_technique, "#detection-spec")}.`
+        : `Use the detection signals on ${techLink(c.primary_technique, "#detection-signals")}.`,
+    ]);
+  }
+  const watch = (c.watch ?? []).map((w) => {
+    const url = explorerUrl(w.chain, "address", w.address);
+    const code = `<code>${escapeHtml(w.address)}</code>`;
+    return `<li>${url ? `<a href="${escapeHtml(url)}" rel="noopener">${code}</a>` : code} <span class="quick-card-note">${escapeHtml(w.label || w.role)} (${escapeHtml(w.chain)})</span></li>`;
+  });
+  rows.push(["Addresses to watch", watch.length ? `<ul>${watch.join("")}</ul>` : "None published."]);
+  if (c.confidence) {
+    rows.push(["Root cause", `${escapeHtml(c.confidence)}${c.source_type ? ` (source: ${escapeHtml(c.source_type)})` : ""}. See <a href="#root-cause-evidence">Root-cause evidence</a>.`]);
+  }
+  return `<aside class="quick-card" aria-label="Defender quick card"><p class="quick-card-title">Defender quick card</p><dl>` +
+    rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("") + `</dl></aside>`;
+};
+const withQuickCard = (html, docPath) => {
+  const card = quickCardHtml(docPath);
+  if (!card) return html;
+  return /<\/h1>/.test(html) ? html.replace(/<\/h1>/, `</h1>${card}`) : card + html;
+};
+
 marked.use({
   renderer: {
     code({ text, lang }) {
@@ -485,7 +538,7 @@ const documents = Object.fromEntries(
           toc: tocFromMarkdown(documentMeta.markdown),
           meta: documentMeta.meta,
           html: rewriteRelativeLinks(
-            linkifyOakIds(addHeadingIds(marked.parse(documentMeta.markdown))) + sharedAddressesHtml(docPath),
+            withQuickCard(linkifyOakIds(addHeadingIds(marked.parse(documentMeta.markdown))), docPath) + sharedAddressesHtml(docPath),
             docPath,
             routeForSource,
             unmappedMarkdown,

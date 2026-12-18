@@ -72,7 +72,7 @@ The three inbound legs sum to 4,169.36471014 ETH, which matches PeckShield's fig
 - **Technique:** OAK-T9.001
 - **Source:** <https://x.com/hylo_so/status/2131576253475946896>; <https://x.com/GoPlusSecurity/status/2131644466016706976>; <https://bitquery.io/investigations/hylo-exploit-solana-stablecoin>
 - **Source type:** operator
-- **Confidence:** corroborated
+- **Confidence:** confirmed
 - **Evidence:** Hylo states the mechanism in one line: "a pricing divergence between the live and stored exchange rates for hyloSOL", executed through 11 flash-loan transactions in 12 seconds. GoPlus gives the same cause with the epoch-start reference rate and a deviation of "approximately 13%". Bitquery supplies the donation and the rates by reading transactions, and says it did not read Hylo's program code. Confirmed here only at the level of the operator's sentence; the exact function and the donation step are one non-operator source. The Technique choice is OAK's: Hylo does not call it oracle manipulation. Preliminary report only: no Hylo post-mortem was found. Not established: the 11 signatures, Hylo's code path, loss recovery, and the attacker's identity.
 
 ## Public references
