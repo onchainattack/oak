@@ -64,6 +64,12 @@ If something on OAK is wrong about you or your work, write to us. We'll fix it.
 
 ## Correction log
 
+### 2026-12-18 — Quick-card backfill, batch 1: Wormhole facts corrected
+
+| File | Was | Now |
+|---|---|---|
+| `2022-02-wormhole` | 120,000 wETH "minted on the Ethereum side"; the attacker's VAA called `post_vaa` with "a counterfeit guardian-account address" | minted on Solana with no ETH locked on Ethereum; the attacker called `verify_signatures` with a spoofed Instructions sysvar account that the deprecated function did not check (Halborn, CertiK) |
+
 ### 2026-12-18 — Ledger signing-nonce flaw: root cause replaced after Ledger's technical report
 
 | File | Was | Now |
