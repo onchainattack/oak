@@ -38,5 +38,5 @@ The two architectures are complementary rather than mutually exclusive: many pro
 - `[fbidmm2024]` — FBI announcement on DMM Bitcoin May 2024; documents the custody-vendor-engineer-workstation compromise context where HSM-and-MPC mitigation is structurally relevant.
 - `[mandiantradiant2024]` — Mandiant Radiant Capital writeup; documents the HSM-and-MPC-relevant signing-infrastructure compromise context.
 - `[chainalysis2024dprk]` — Chainalysis 2024 DPRK report; documents aggregate stolen-from-custody-vendor totals that motivate HSM-and-MPC investment at the sector level.
-- `[ellipticatomic2023]` — Elliptic Atomic Wallet 2023 writeup; demonstrates the end-user wallet-software-compromise class where HSM-and-MPC is not the appropriate mitigation.
+- `[ellipticatomic2023]` — Elliptic Atomic Wallet 2023 writeup; an end-user key theft (route undisclosed) where HSM-and-MPC custody is not the relevant control.
 - `[halbornwintermute2022]` — Halborn Wintermute writeup; documents the cryptographic-weakness key-generation context where HSM hardware key-generation would have prevented the underlying vulnerability.

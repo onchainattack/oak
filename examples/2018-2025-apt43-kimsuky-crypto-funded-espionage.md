@@ -1,7 +1,7 @@
 # APT43 / Kimsuky crypto-funded espionage — 2018–2025
 
 **Loss:** **Infrastructure case, not a per-victim loss.** APT43/Kimsuky (OAK-G07), a DPRK Reconnaissance General Bureau (RGB) sub-element, conducts strategic cyber-espionage as its primary mission, with cryptocurrency theft and laundering as a self-funding support function. The cluster's cryptocurrency-funded operational model — documented in detail by Mandiant's March 2023 APT43 report — involves theft of cryptocurrency from exchanges and DeFi protocols to fund espionage operations, making it the prototype of the "espionage-first, crypto-self-funding" DPRK cluster type, distinct from the "crypto-theft-as-primary-mission" Lazarus Group (OAK-G01) cluster.
-**OAK Techniques observed:** **OAK-T15.001** (Social Engineering of Operator Personnel) — Kimsuky's spear-phishing campaigns targeting crypto-exchange employees and crypto-startup personnel for credential harvesting and initial access. **OAK-T4.001** (Spear-Phishing Credential Harvesting) — the primary initial-access vector for Kimsuky's crypto-targeted operations. **OAK-T8.001** (Cluster Reuse / Operator Fingerprinting) — Kimsuky's distinctive TTP fingerprint (spear-phishing with weaponized Office documents, BabyShark/MagicRAT malware families, alpha-empire.ru C2 infrastructure) enables cluster attribution distinct from Lazarus Group.
+**OAK Techniques observed:** **OAK-T15.001** (Social Engineering of Operator Personnel) — Kimsuky's spear-phishing campaigns targeting crypto-exchange employees and crypto-startup personnel for credential harvesting and initial access. **OAK-T8.001** (Cluster Reuse / Operator Fingerprinting) — Kimsuky's distinctive TTP fingerprint (spear-phishing with weaponized Office documents, BabyShark/MagicRAT malware families, alpha-empire.ru C2 infrastructure) enables cluster attribution distinct from Lazarus Group.
 **OAK-Gnn:** [OAK-G07 APT43 / Kimsuky](../actors/OAK-G07-apt43-kimsuky.md).
 **Attribution:** **confirmed** at the cluster-and-state-attribution level — OFAC SDN designation of Kimsuky on November 30, 2023 (`[ofac2023kimsuky]`); Republic of Korea sanctions designation (June 2023); joint BfV/NIS advisory (March 2023); Mandiant APT43 report (March 2023, `[mandiantapt432023]`); external Group ID G0094 with sustained multi-vendor corroboration.
 
@@ -20,7 +20,7 @@ The boundary between G07 (APT43/Kimsuky) and G01 (Lazarus Group/APT38) is operat
 | When | Event | OAK ref |
 |---|---|---|
 | 2012 | Kimsuky activity first observed; initial targeting of South Korean government and academic entities | (pre-crypto) |
-| 2018–2019 | Kimsuky crypto-funded operational model emerges; first documented crypto-targeted spear-phishing campaigns | T15.001 / T4.001 |
+| 2018–2019 | Kimsuky crypto-funded operational model emerges; first documented crypto-targeted spear-phishing campaigns | T15.001 |
 | 2023-03 | Mandiant APT43 report publicly characterises the crypto-funded operational model in technical detail | (attribution milestone) |
 | 2023-06 | Republic of Korea sanctions Kimsuky — first South Korean sanctions against a North Korean hacking group | (attribution milestone) |
 | 2023-11 | OFAC SDN designation of Kimsuky; U.S. Treasury formally attributes the cluster to DPRK RGB | (attribution milestone) |

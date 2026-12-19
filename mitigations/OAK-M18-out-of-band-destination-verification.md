@@ -44,7 +44,7 @@ M18 also covers the user-side T4 phishing classes. Address poisoning (T4.003) is
 - `[chainalysis2024dprk]` — DPRK / OAK-G01-attributed bridge and custody incidents at scale; covers Bybit and adjacent T11.001 incidents.
 - `[crystalwazirx2024]` — WazirX / Liminal 2024 forensic analysis (T11.001 entry vector + T11.003 in-use multisig modification).
 - `[wazirxwiki2024]` — Wikipedia summary of the WazirX hack including the multisig-modification mechanism.
-- `[ellipticatomic2023]` — Atomic Wallet primary forensic write-up; T11.002 worked example where hardware-wallet integration was the prescribed mitigation for high-balance holdings.
+- `[ellipticatomic2023]` — Atomic Wallet forensic write-up; user-key theft with an undisclosed route.
 - `[chainalysis2024poisoning]` — Chainalysis $68M WBTC address-poisoning case study + campaign metrics; canonical T4.003 worked example.
 - `[tsuchiya2025poisoning]` — USENIX Security 2025 academic cohort characterisation of ~17.3M poisoning transfers.
 - `[checkpoint2023drainers]` — Check Point research on drainer service families (T4.004 / T4.005 cluster).
